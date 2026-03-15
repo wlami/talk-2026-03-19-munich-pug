@@ -1,13 +1,14 @@
 ---
 import SlideLayout from '../../layouts/SlideLayout.astro';
 import VideoPlayer from '../../components/VideoPlayer.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <SlideLayout slideIndex={8}>
   <div class="slide slide--video slide--has-story">
-    <video src="/videos/transitions/slide-09.mp4" class="story-bg" muted playsinline preload="auto"></video>
+    <video src={`${base}/videos/transitions/slide-09.mp4`} class="story-bg" muted playsinline preload="auto"></video>
     <VideoPlayer
-      src="/videos/demos/demo-neo-migration.mp4"
+      src={`${base}/videos/demos/demo-neo-migration.mp4`}
       title="NEO Migration - Live Demo"
     />
     <p class="demo-note animate-in">

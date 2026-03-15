@@ -1,10 +1,11 @@
 ---
 import SlideLayout from '../../layouts/SlideLayout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <SlideLayout slideIndex={1}>
   <div class="slide slide--content slide--has-story">
-    <video src="/videos/transitions/slide-02.mp4" class="story-bg" muted playsinline preload="auto"></video>
+    <video src={`${base}/videos/transitions/slide-02.mp4`} class="story-bg" muted playsinline preload="auto"></video>
     <div class="disclaimer-slide animate-in">
       <h2 class="disclaimer-title">
         <span class="section-marker">&#167;</span> Disclaimer

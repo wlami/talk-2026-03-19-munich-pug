@@ -1,11 +1,12 @@
 ---
 import SlideLayout from '../../layouts/SlideLayout.astro';
 import CodeBlock from '../../components/CodeBlock.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <SlideLayout slideIndex={4}>
   <div class="slide slide--content slide--left slide--has-story">
-    <video src="/videos/transitions/slide-05.mp4" class="story-bg" muted playsinline preload="auto"></video>
+    <video src={`${base}/videos/transitions/slide-05.mp4`} class="story-bg" muted playsinline preload="auto"></video>
     <h2 class="animate-in">Way #1: <code>pulumi package add</code></h2>
     <p class="animate-in">One command. Any Terraform provider or module. Full SDK generated locally.</p>
 
