@@ -1,0 +1,144 @@
+---
+import '../styles/global.css';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Presenter View - 3 Ways to Break Up with Terraform</title>
+  </head>
+  <body>
+    <div class="presenter">
+      <div class="presenter__header">
+        <h1 id="current-title">01. Title</h1>
+        <div class="presenter__meta">
+          <span id="progress-text" class="badge">1 / 13</span>
+          <span id="timer" class="timer">00:00</span>
+        </div>
+      </div>
+
+      <div class="presenter__slides">
+        <div class="presenter__current">
+          <div class="frame-label">Current</div>
+          <iframe id="current-frame" src="/slides/01/"></iframe>
+        </div>
+        <div class="presenter__next">
+          <div class="frame-label">Next</div>
+          <iframe id="next-frame" src="/slides/02/"></iframe>
+          <p id="next-title" class="next-title">Next: Opening - Relationship Advice</p>
+        </div>
+      </div>
+
+      <div class="presenter__notes">
+        <div class="frame-label">Notes</div>
+        <p id="notes">Wait for audience to settle. Deep breath.</p>
+      </div>
+    </div>
+
+    <script>
+      import '../scripts/presenter.ts';
+    </script>
+  </body>
+</html>
+
+<style>
+  body {
+    overflow: auto;
+  }
+
+  .presenter {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .presenter__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .presenter__header h1 {
+    font-size: 1.25rem;
+    color: var(--color-accent);
+  }
+
+  .presenter__meta {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    padding: 4px 12px;
+    background: var(--color-bg-surface);
+    border-radius: 20px;
+    color: var(--color-text-muted);
+  }
+
+  .timer {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  .presenter__slides {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .presenter__current,
+  .presenter__next {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .frame-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-muted);
+    margin-bottom: 4px;
+  }
+
+  iframe {
+    flex: 1;
+    width: 100%;
+    border: 1px solid var(--color-bg-elevated);
+    border-radius: 8px;
+    background: var(--color-bg);
+  }
+
+  .next-title {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    margin-top: 4px;
+  }
+
+  .presenter__notes {
+    padding: 16px;
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-bg-elevated);
+    border-radius: 8px;
+    max-height: 150px;
+    overflow-y: auto;
+  }
+
+  .presenter__notes p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--color-text);
+  }
+</style>

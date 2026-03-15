@@ -1,0 +1,42 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import ProgressBar from '../components/ProgressBar.astro';
+import VideoTransition from '../components/VideoTransition.astro';
+import { slides } from '../data/slides';
+
+import '../styles/global.css';
+import '../styles/transitions.css';
+import '../styles/slides.css';
+
+interface Props {
+  slideIndex: number;
+}
+
+const { slideIndex } = Astro.props;
+const slide = slides[slideIndex];
+const total = slides.length;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{slide.title} - 3 Ways to Break Up with Terraform</title>
+    <ClientRouter />
+  </head>
+  <body>
+    <main transition:name="slide-content" transition:animate="slide">
+      <slot />
+    </main>
+
+    <div class="slide-counter">{slideIndex + 1} / {total}</div>
+
+    <ProgressBar current={slideIndex} total={total} />
+    <VideoTransition />
+
+    <script>
+      import '../scripts/navigation.ts';
+    </script>
+  </body>
+</html>

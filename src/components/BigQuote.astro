@@ -1,0 +1,14 @@
+---
+interface Props {
+  quote: string;
+  attribution?: string;
+}
+
+const { quote, attribution } = Astro.props;
+---
+
+<div class="slide slide--quote">
+  <div class="line-accent animate-in"></div>
+  <blockquote class="animate-in">{quote}</blockquote>
+  {attribution && <p class="attribution animate-in">{attribution}</p>}
+</div>

@@ -1,0 +1,96 @@
+---
+interface Props {
+  src: string;
+  title?: string;
+}
+
+const { src, title } = Astro.props;
+---
+
+<div class="video-player">
+  {title && <h2 class="video-player__title animate-in">{title}</h2>}
+  <div class="video-player__container animate-in">
+    <div class="video-player__bezel">
+      <div class="video-player__toolbar">
+        <div class="video-player__dots">
+          <span class="dot dot--red"></span>
+          <span class="dot dot--yellow"></span>
+          <span class="dot dot--green"></span>
+        </div>
+        <span class="video-player__filename">{title || 'Demo'}</span>
+      </div>
+      <video class="video-player__video" controls preload="metadata">
+        <source src={src} type="video/mp4" />
+        Your browser does not support video playback.
+      </video>
+    </div>
+  </div>
+</div>
+
+<style>
+  .video-player {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 1400px;
+  }
+
+  .video-player__title {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    color: var(--color-accent);
+    font-style: italic;
+  }
+
+  .video-player__container {
+    width: 100%;
+  }
+
+  .video-player__bezel {
+    background: var(--color-code-bg);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow:
+      0 32px 64px rgba(0, 0, 0, 0.5),
+      0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+  }
+
+  .video-player__toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    background: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  .video-player__dots {
+    display: flex;
+    gap: 7px;
+  }
+
+  .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+  }
+
+  .dot--red { background: #ff5f57; }
+  .dot--yellow { background: #febc2e; }
+  .dot--green { background: #28c840; }
+
+  .video-player__filename {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-dim);
+    letter-spacing: 0.04em;
+  }
+
+  .video-player__video {
+    width: 100%;
+    display: block;
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+import SlideLayout from '../../layouts/SlideLayout.astro';
+import VideoPlayer from '../../components/VideoPlayer.astro';
+---
+
+<SlideLayout slideIndex={8}>
+  <div class="slide slide--video slide--has-story">
+    <video src="/videos/transitions/slide-09.mp4" class="story-bg" muted playsinline preload="auto"></video>
+    <VideoPlayer
+      src="/videos/demos/demo-neo-migration.mp4"
+      title="NEO Migration - Live Demo"
+    />
+    <p class="demo-note animate-in">
+      Terraform project &rarr; NEO &rarr; Pulumi code + state &rarr; Zero-diff preview
+    </p>
+  </div>
+</SlideLayout>
+
+<style>
+  .demo-note {
+    font-size: 1.25rem;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    text-align: center;
+  }
+</style>

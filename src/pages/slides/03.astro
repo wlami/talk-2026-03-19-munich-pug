@@ -1,0 +1,31 @@
+---
+import SlideLayout from '../../layouts/SlideLayout.astro';
+---
+
+<SlideLayout slideIndex={2}>
+  <div class="slide slide--quote slide--has-story">
+    <video src="/videos/transitions/slide-03.mp4" class="story-bg" muted playsinline preload="auto"></video>
+    <div class="quote-overlay">
+      <div class="line-accent animate-in"></div>
+      <blockquote class="animate-in">"We can't switch. We have too much invested in Terraform."</blockquote>
+      <p class="attribution animate-in">Every enterprise engineer, every week</p>
+    </div>
+  </div>
+</SlideLayout>
+
+<style>
+  .quote-overlay {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .slide--has-story blockquote,
+  .slide--has-story .attribution {
+    text-shadow: 0 2px 24px rgba(15, 16, 20, 0.8), 0 0 80px rgba(15, 16, 20, 0.5);
+  }
+</style>

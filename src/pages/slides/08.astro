@@ -1,0 +1,152 @@
+---
+import SlideLayout from '../../layouts/SlideLayout.astro';
+---
+
+<SlideLayout slideIndex={7}>
+  <div class="slide slide--content slide--has-story">
+    <video src="/videos/transitions/slide-08.mp4" class="story-bg" muted playsinline preload="auto"></video>
+    <h2 class="animate-in">Way #2: Let AI Write the Goodbye Letter</h2>
+
+    <div class="scenario reveal-item">
+      <span class="scenario-label">Starting point</span>
+      <p>A real Terraform project. VPC, EC2, ALB, RDS, S3, IAM. Already deployed. Real state.</p>
+    </div>
+
+    <div class="tools reveal-item">
+      <div class="tool tool--primary">
+        <div class="tool-badge">Cloud</div>
+        <div class="tool-name">NEO</div>
+        <p>Pulumi Cloud's AI assistant</p>
+        <p class="tool-detail">Code + state conversion in one flow</p>
+      </div>
+      <div class="tool-divider">
+        <span>or</span>
+      </div>
+      <div class="tool">
+        <div class="tool-badge local">Local</div>
+        <div class="tool-name">Claude Code</div>
+        <p>Claude Code + Pulumi agent skills</p>
+        <p class="tool-detail">Code conversion locally</p>
+      </div>
+    </div>
+
+    <p class="reveal-item punchline">
+      The goal: <code>pulumi preview</code> shows <span class="success-text">zero changes</span>.
+    </p>
+  </div>
+</SlideLayout>
+
+<style>
+  .scenario {
+    padding: 24px 32px;
+    background: var(--color-bg-surface);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 1000px;
+    position: relative;
+  }
+
+  .scenario-label {
+    font-size: 0.7rem;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .scenario p {
+    font-size: 1.45rem;
+    font-weight: 300;
+  }
+
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    width: 100%;
+    max-width: 1000px;
+  }
+
+  .tool {
+    flex: 1;
+    padding: 28px;
+    background: var(--color-bg-surface);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 16px;
+    text-align: center;
+    position: relative;
+  }
+
+  .tool--primary {
+    border-color: rgba(212, 168, 67, 0.15);
+    box-shadow: 0 0 32px var(--color-accent-dim);
+  }
+
+  .tool-badge {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--color-accent);
+    color: white;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+
+  .tool-badge.local {
+    background: var(--color-text-dim);
+  }
+
+  .tool-divider {
+    padding: 0 20px;
+    color: var(--color-text-dim);
+    font-size: 0.9rem;
+    font-weight: 300;
+  }
+
+  .tool-name {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .tool--primary .tool-name {
+    color: var(--color-accent);
+  }
+
+  .tool p {
+    font-size: 1.05rem;
+    color: var(--color-text-muted);
+    font-weight: 300;
+  }
+
+  .tool-detail {
+    font-size: 0.9rem;
+    margin-top: 4px;
+  }
+
+  .punchline {
+    font-size: 1.6rem;
+    text-align: center;
+    font-weight: 400;
+  }
+
+  .punchline code {
+    font-size: 1.4rem;
+    color: var(--color-success);
+    background: var(--color-success-dim);
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+
+  .success-text {
+    color: var(--color-success);
+    font-weight: 600;
+  }
+</style>

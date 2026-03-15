@@ -1,0 +1,125 @@
+---
+import SlideLayout from '../../layouts/SlideLayout.astro';
+---
+
+<SlideLayout slideIndex={10}>
+  <div class="slide slide--content slide--left slide--has-story">
+    <video src="/videos/transitions/slide-11.mp4" class="story-bg" muted playsinline preload="auto"></video>
+    <h2 class="animate-in">Way #3: New Hot Stuff</h2>
+
+    <div class="features">
+      <div class="feature reveal-item">
+        <div class="feature-header">
+          <h3>ESC Terraform State Provider</h3>
+          <span class="badge badge--live">Live</span>
+        </div>
+        <p>
+          Reference outputs from existing Terraform state as first-class values in Pulumi.
+          Sensitive values auto-marked as secrets. No scripts, no drift.
+        </p>
+        <p class="context">
+          ESC = Pulumi's secrets and configuration management layer
+        </p>
+      </div>
+
+      <div class="feature reveal-item">
+        <div class="feature-header">
+          <h3>Terraform State Backend</h3>
+          <span class="badge badge--beta">Beta</span>
+        </div>
+        <p>
+          Store your Terraform state in Pulumi Cloud. Keep using the TF/OpenTofu CLI,
+          get encryption, locking, RBAC, audit policies, and NEO can reason about your TF resources.
+        </p>
+        <p class="context">
+          No more DynamoDB lock tables. Migration from S3/Azure Blob/GCS takes minutes.
+        </p>
+      </div>
+
+      <div class="feature reveal-item">
+        <div class="feature-header">
+          <h3>HCL as a Pulumi Language</h3>
+          <span class="badge badge--preview">Preview</span>
+        </div>
+        <p>
+          Run your HCL directly through the Pulumi engine.
+          Use HCL, get Pulumi's state management, policies, RBAC, and AI capabilities.
+        </p>
+        <p class="context">
+          HCL "muscle-memory" combined with the power of Pulumi.
+        </p>
+      </div>
+    </div>
+  </div>
+</SlideLayout>
+
+<style>
+  .features {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 1100px;
+    margin-top: 4px;
+  }
+
+  .feature {
+    padding: 24px 32px;
+    background: var(--color-bg-surface);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 16px;
+    backdrop-filter: blur(8px);
+  }
+
+  .feature-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .feature h3 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    color: var(--color-accent);
+  }
+
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 4px 14px;
+    border-radius: 20px;
+    color: white;
+  }
+
+  .badge--live {
+    background: var(--color-success);
+    box-shadow: 0 0 16px rgba(52, 211, 153, 0.2);
+  }
+
+  .badge--beta {
+    background: var(--color-accent);
+    box-shadow: 0 0 16px rgba(212, 168, 67, 0.2);
+  }
+
+  .badge--preview {
+    background: var(--color-text-dim);
+    box-shadow: none;
+  }
+
+  .feature p {
+    font-size: 1.3rem;
+    line-height: 1.55;
+    font-weight: 300;
+  }
+
+  .feature .context {
+    font-size: 1.05rem;
+    color: var(--color-text-muted);
+    margin-top: 8px;
+    font-style: italic;
+  }
+</style>

@@ -1,0 +1,135 @@
+---
+import SlideLayout from '../../layouts/SlideLayout.astro';
+---
+
+<SlideLayout slideIndex={9}>
+  <div class="slide slide--quote zero-diff-slide slide--has-story">
+    <video src="/videos/transitions/slide-10.mp4" class="story-bg" muted playsinline preload="auto"></video>
+    <div class="result-box animate-scale">
+      <div class="result-header">
+        <span class="check-ring">
+          <span class="check">&#10003;</span>
+        </span>
+        <code>pulumi preview</code>
+      </div>
+      <div class="result-body">
+        <div class="result-cell">
+          <span class="result-num">0</span>
+          <span class="result-label">create</span>
+        </div>
+        <div class="result-separator"></div>
+        <div class="result-cell">
+          <span class="result-num">0</span>
+          <span class="result-label">update</span>
+        </div>
+        <div class="result-separator"></div>
+        <div class="result-cell">
+          <span class="result-num">0</span>
+          <span class="result-label">delete</span>
+        </div>
+      </div>
+    </div>
+    <p class="animate-in tagline">
+      Your production infrastructure didn't move.<br />
+      Only the tool that manages it changed.
+    </p>
+  </div>
+</SlideLayout>
+
+<style>
+  .zero-diff-slide::before {
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 50%, rgba(52, 211, 153, 0.08) 0%, transparent 60%);
+  }
+
+  .result-box {
+    background: var(--color-code-bg);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    border-radius: 24px;
+    padding: 56px 72px;
+    text-align: center;
+    box-shadow:
+      0 0 80px rgba(52, 211, 153, 0.08),
+      0 32px 64px rgba(0, 0, 0, 0.4),
+      0 0 0 1px rgba(52, 211, 153, 0.05) inset;
+  }
+
+  .result-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .check-ring {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(52, 211, 153, 0.1);
+    border: 2px solid var(--color-success);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .check {
+    font-size: 1.8rem;
+    color: var(--color-success);
+  }
+
+  .result-header code {
+    font-family: var(--font-mono);
+    font-size: 2.2rem;
+    color: var(--color-text);
+    font-weight: 500;
+  }
+
+  .result-body {
+    display: flex;
+    gap: 0;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .result-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 40px;
+  }
+
+  .result-num {
+    font-family: var(--font-display);
+    font-size: 4.5rem;
+    font-weight: 800;
+    color: var(--color-success);
+    line-height: 1;
+    text-shadow: 0 0 40px rgba(52, 211, 153, 0.3);
+  }
+
+  .result-label {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--color-text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-top: 8px;
+  }
+
+  .result-separator {
+    width: 1px;
+    height: 64px;
+    background: linear-gradient(to bottom, transparent, rgba(52, 211, 153, 0.2), transparent);
+  }
+
+  .tagline {
+    font-family: var(--font-body);
+    font-size: 1.8rem;
+    color: var(--color-text-muted);
+    text-align: center;
+    margin-top: 48px;
+    line-height: 1.5;
+    font-weight: 300;
+  }
+</style>

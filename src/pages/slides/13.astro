@@ -1,0 +1,220 @@
+---
+import SlideLayout from '../../layouts/SlideLayout.astro';
+---
+
+<SlideLayout slideIndex={12}>
+  <div class="slide slide--closing slide--has-story">
+    <video src="/videos/transitions/slide-13.mp4" class="story-bg" muted playsinline preload="auto"></video>
+    <div class="closing-top">
+      <h2 class="thanks animate-in">Thank you.</h2>
+      <p class="questions animate-in">Questions?</p>
+    </div>
+
+    <div class="closing-middle">
+      <div class="speaker-card animate-in">
+        <div class="speaker-info">
+          <span class="speaker-name">Wladi Mitzel</span>
+          <span class="speaker-role">Solutions Architect</span>
+        </div>
+        <div class="speaker-links">
+          <a href="mailto:wladi@pulumi.com" class="contact-link">
+            <span class="contact-icon">&#9993;</span>
+            wladi@pulumi.com
+          </a>
+          <a href="https://www.linkedin.com/in/wladislaw-mitzel/" target="_blank" class="contact-link">
+            <svg class="linkedin-icon" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+            /in/wladislaw-mitzel
+          </a>
+        </div>
+      </div>
+
+      <div class="qr-area animate-in">
+        <div class="qr-box">QR</div>
+        <span class="qr-label">Scan for all links</span>
+      </div>
+    </div>
+
+    <div class="resources animate-in">
+      <span class="resources-label">Resources</span>
+      <div class="resource-pills">
+        <a href="https://www.pulumi.com/blog/any-terraform-provider/" target="_blank" class="pill">Any TF Provider</a>
+        <a href="https://www.pulumi.com/blog/announcing-direct-tf-modules/" target="_blank" class="pill">Direct TF Modules</a>
+        <a href="https://www.pulumi.com/blog/neo-migration/" target="_blank" class="pill">NEO Migration</a>
+        <a href="https://www.pulumi.com/blog/esc-terraform-state-provider/" target="_blank" class="pill">ESC TF State</a>
+        <a href="https://www.pulumi.com/blog/terraform-state-backend-pulumi-cloud/" target="_blank" class="pill">TF State Backend</a>
+        <a href="https://www.pulumi.com/blog/all-iac-including-terraform-and-hcl/" target="_blank" class="pill">HCL Support</a>
+        <a href="https://github.com/pulumi/agent-skills" target="_blank" class="pill">Agent Skills</a>
+      </div>
+    </div>
+  </div>
+</SlideLayout>
+
+<style>
+  .slide--closing {
+    gap: 48px;
+  }
+
+  /* --- Top: Thank you + Questions --- */
+  .closing-top {
+    text-align: center;
+  }
+
+  .thanks {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--color-text);
+    line-height: 1.1;
+  }
+
+  .questions {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--color-accent);
+    font-style: italic;
+    margin-top: 4px;
+  }
+
+  /* --- Middle: Speaker card + QR --- */
+  .closing-middle {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .speaker-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 32px 40px;
+    background: var(--color-bg-surface);
+    border: 1px solid rgba(228, 224, 216, 0.06);
+    border-radius: 12px;
+  }
+
+  .speaker-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .speaker-name {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    color: var(--color-text);
+    font-style: italic;
+  }
+
+  .speaker-role {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--color-accent);
+  }
+
+  .speaker-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-weight: 300;
+    transition: color 0.2s ease;
+  }
+
+  .contact-link:hover {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .contact-icon {
+    font-size: 1.1rem;
+    width: 14px;
+    text-align: center;
+  }
+
+  .linkedin-icon {
+    flex-shrink: 0;
+  }
+
+  /* --- QR --- */
+  .qr-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .qr-box {
+    width: 100px;
+    height: 100px;
+    background: white;
+    color: var(--color-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 10px;
+  }
+
+  .qr-label {
+    font-size: 0.8rem;
+    color: var(--color-text-dim);
+    font-weight: 300;
+  }
+
+  /* --- Bottom: Resource pills --- */
+  .resources {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .resources-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-text-dim);
+  }
+
+  .resource-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .pill {
+    padding: 8px 20px;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--color-text-muted);
+    background: transparent;
+    border: 1px solid rgba(228, 224, 216, 0.08);
+    border-radius: 100px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+  }
+
+  .pill:hover {
+    border-color: rgba(212, 168, 67, 0.3);
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+</style>

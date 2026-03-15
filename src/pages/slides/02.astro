@@ -1,0 +1,114 @@
+---
+import SlideLayout from '../../layouts/SlideLayout.astro';
+---
+
+<SlideLayout slideIndex={1}>
+  <div class="slide slide--content slide--has-story">
+    <video src="/videos/transitions/slide-02.mp4" class="story-bg" muted playsinline preload="auto"></video>
+    <div class="disclaimer-slide animate-in">
+      <h2 class="disclaimer-title">
+        <span class="section-marker">&#167;</span> Disclaimer
+      </h2>
+
+      <div class="clauses">
+        <div class="clause animate-in">
+          <span class="clause-num">I.</span>
+          <p>
+            The speaker is genuinely, catastrophically bad at relationship advice.
+            Last time a friend asked, he suggested
+            <span class="accent">"have you tried rolling back to a previous version?"</span>
+          </p>
+        </div>
+
+        <div class="clause animate-in">
+          <span class="clause-num">II.</span>
+          <p>
+            However, when it comes to your relationship
+            with <span class="accent">infrastructure tooling</span> - that one he can fix.
+          </p>
+        </div>
+
+        <div class="clause animate-in">
+          <span class="clause-num">III.</span>
+          <p>
+            For the record: <span class="accent-bg">Pulumi</span> = Infrastructure as Code
+            in real programming languages. TypeScript, Python, Go, C#.
+          </p>
+        </div>
+      </div>
+
+      <p class="seal animate-in">
+        Witnessed this 19th day of March, 2026 - BMW Research Center, Munich
+      </p>
+    </div>
+  </div>
+</SlideLayout>
+
+<style>
+  .disclaimer-slide {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1000px;
+  }
+
+  .disclaimer-title {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    color: var(--color-text);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+  }
+
+  .section-marker {
+    color: var(--color-accent);
+    font-size: 2.8rem;
+  }
+
+  .clauses {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .clause {
+    display: flex;
+    gap: 20px;
+    align-items: baseline;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(228, 224, 216, 0.04);
+  }
+
+  .clause:last-child {
+    border-bottom: none;
+  }
+
+  .clause-num {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--color-accent);
+    font-style: italic;
+    flex-shrink: 0;
+    min-width: 32px;
+  }
+
+  .clause p {
+    font-size: 1.4rem;
+    line-height: 1.6;
+    font-weight: 300;
+    color: var(--color-text-muted);
+  }
+
+  .seal {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    color: var(--color-text-dim);
+    font-style: italic;
+    text-align: right;
+    padding-top: 16px;
+    border-top: 1px solid rgba(212, 168, 67, 0.12);
+  }
+</style>

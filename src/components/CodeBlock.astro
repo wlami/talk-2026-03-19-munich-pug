@@ -1,0 +1,73 @@
+---
+interface Props {
+  title?: string;
+}
+
+const { title } = Astro.props;
+---
+
+<div class="code-block animate-in">
+  <div class="code-block__toolbar">
+    <div class="code-block__dots">
+      <span class="dot dot--red"></span>
+      <span class="dot dot--yellow"></span>
+      <span class="dot dot--green"></span>
+    </div>
+    {title && <span class="code-block__title">{title}</span>}
+  </div>
+  <pre class="code-block__content"><slot /></pre>
+</div>
+
+<style>
+  .code-block {
+    background: var(--color-code-bg);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 16px;
+    overflow: hidden;
+    width: 100%;
+    max-width: 1200px;
+    box-shadow:
+      0 24px 48px rgba(0, 0, 0, 0.4),
+      0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+  }
+
+  .code-block__toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    background: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  .code-block__dots {
+    display: flex;
+    gap: 7px;
+  }
+
+  .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+  }
+
+  .dot--red { background: #ff5f57; }
+  .dot--yellow { background: #febc2e; }
+  .dot--green { background: #28c840; }
+
+  .code-block__title {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-dim);
+    letter-spacing: 0.04em;
+  }
+
+  .code-block__content {
+    padding: 28px;
+    font-family: var(--font-mono);
+    font-size: 1.3rem;
+    line-height: 1.75;
+    overflow-x: auto;
+    color: var(--color-text);
+  }
+</style>

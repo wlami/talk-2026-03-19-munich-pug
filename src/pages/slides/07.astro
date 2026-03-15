@@ -1,0 +1,41 @@
+---
+import SlideLayout from '../../layouts/SlideLayout.astro';
+---
+
+<SlideLayout slideIndex={6}>
+  <div class="slide slide--content slide--left slide--has-story">
+    <video src="/videos/transitions/slide-07.mp4" class="story-bg" muted playsinline preload="auto"></video>
+    <h2 class="animate-in">What just happened?</h2>
+
+    <ul>
+      <li class="animate-in">
+        <strong>Any TF provider</strong> works in Pulumi with one command
+      </li>
+      <li class="animate-in">
+        <strong>Your existing TF modules</strong> get a typed SDK, no conversion needed
+      </li>
+      <li class="animate-in">
+        <strong>Autocomplete, type safety, docs</strong> come for free
+      </li>
+      <li class="animate-in">
+        Works with <strong>OpenTofu</strong> providers too
+      </li>
+    </ul>
+
+    <p class="animate-in transition-line">
+      You can reuse everything. But what if you want to go further?<br />
+      What if you want to <span class="accent">fully migrate</span> without writing a single line of conversion code?
+    </p>
+  </div>
+</SlideLayout>
+
+<style>
+  .transition-line {
+    margin-top: 24px;
+    font-size: 1.45rem;
+    color: var(--color-text-muted);
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    padding-top: 24px;
+    font-weight: 300;
+  }
+</style>

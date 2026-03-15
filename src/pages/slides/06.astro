@@ -1,0 +1,26 @@
+---
+import SlideLayout from '../../layouts/SlideLayout.astro';
+import VideoPlayer from '../../components/VideoPlayer.astro';
+---
+
+<SlideLayout slideIndex={5}>
+  <div class="slide slide--video slide--has-story">
+    <video src="/videos/transitions/slide-06.mp4" class="story-bg" muted playsinline preload="auto"></video>
+    <VideoPlayer
+      src="/videos/demos/demo-package-add.mp4"
+      title="pulumi package add - Live Demo"
+    />
+    <p class="demo-note animate-in">
+      TF module &rarr; Local SDK &rarr; Autocomplete &rarr; Deploy
+    </p>
+  </div>
+</SlideLayout>
+
+<style>
+  .demo-note {
+    font-size: 1.25rem;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    text-align: center;
+  }
+</style>

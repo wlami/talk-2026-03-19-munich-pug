@@ -1,0 +1,52 @@
+---
+import SlideLayout from '../../layouts/SlideLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+---
+
+<SlideLayout slideIndex={4}>
+  <div class="slide slide--content slide--left slide--has-story">
+    <video src="/videos/transitions/slide-05.mp4" class="story-bg" muted playsinline preload="auto"></video>
+    <h2 class="animate-in">Way #1: <code>pulumi package add</code></h2>
+    <p class="animate-in">One command. Any Terraform provider or module. Full SDK generated locally.</p>
+
+    <CodeBlock title="Terminal"><Fragment set:html={`<span class="prompt">$</span> pulumi package add terraform-provider hashicorp/aws
+<span class="comment"># Generates a typed SDK in your project</span>
+
+<span class="prompt">$</span> pulumi package add terraform-module terraform-aws-modules/vpc/aws
+<span class="comment"># Your existing TF modules, now with autocomplete and type safety</span>`} /></CodeBlock>
+
+    <div class="highlight animate-in">
+      <span class="highlight-icon">&#9889;</span>
+      <p>Your juniors know Python and TypeScript. They don't know HCL.<br />This is their on-ramp.</p>
+    </div>
+  </div>
+</SlideLayout>
+
+<style>
+  code {
+    color: var(--color-accent);
+    font-size: 0.85em;
+  }
+
+  .highlight {
+    margin-top: 12px;
+    padding: 24px 32px;
+    background: var(--color-accent-dim);
+    border: 1px solid rgba(212, 168, 67, 0.12);
+    border-radius: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .highlight-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .highlight p {
+    font-size: 1.4rem;
+    font-weight: 300;
+  }
+</style>
