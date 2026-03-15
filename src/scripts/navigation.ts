@@ -1,6 +1,11 @@
 import { slides } from '../data/slides';
 
 const BROADCAST_CHANNEL = 'slide-presenter-sync';
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+function slideUrl(slug: string): string {
+  return `${BASE}/slides/${slug}/`;
+}
 
 function getCurrentSlug(): string {
   const match = window.location.pathname.match(/\/slides\/(\d+)/);
@@ -36,7 +41,7 @@ function nextSlide() {
   document.documentElement.classList.remove('nav-backward');
 
   setTimeout(() => {
-    window.location.href = `/slides/${slides[nextIdx].slug}/`;
+    window.location.href = slideUrl(slides[nextIdx].slug);
   }, 500);
 }
 
@@ -44,7 +49,7 @@ function prevSlide() {
   const idx = getCurrentIndex();
   if (idx <= 0) return;
   document.documentElement.classList.add('nav-backward');
-  window.location.href = `/slides/${slides[idx - 1].slug}/`;
+  window.location.href = slideUrl(slides[idx - 1].slug);
 }
 
 function navigateToSlide(index: number, direction: 'forward' | 'backward' = 'forward') {
@@ -54,7 +59,7 @@ function navigateToSlide(index: number, direction: 'forward' | 'backward' = 'for
   } else {
     document.documentElement.classList.remove('nav-backward');
   }
-  window.location.href = `/slides/${slides[index].slug}/`;
+  window.location.href = slideUrl(slides[index].slug);
 }
 
 function toggleFullscreen() {
@@ -66,7 +71,7 @@ function toggleFullscreen() {
 }
 
 function openPresenter() {
-  window.open('/presenter/', 'presenter', 'width=1200,height=800');
+  window.open(`${BASE}/presenter/`, 'presenter', 'width=1200,height=800');
 }
 
 function broadcastSlideChange() {

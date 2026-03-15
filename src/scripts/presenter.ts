@@ -1,6 +1,7 @@
 import { slides } from '../data/slides';
 
 const BROADCAST_CHANNEL = 'slide-presenter-sync';
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 let currentIndex = 0;
 let startTime = Date.now();
@@ -16,13 +17,13 @@ function updatePresenterView(index: number) {
 
   // Update current slide iframe
   const currentFrame = document.getElementById('current-frame') as HTMLIFrameElement;
-  if (currentFrame) currentFrame.src = `/slides/${slide.slug}/`;
+  if (currentFrame) currentFrame.src = `${BASE}/slides/${slide.slug}/`;
 
   // Update next slide preview
   const nextFrame = document.getElementById('next-frame') as HTMLIFrameElement;
   const nextTitle = document.getElementById('next-title');
   if (nextSlide) {
-    if (nextFrame) nextFrame.src = `/slides/${nextSlide.slug}/`;
+    if (nextFrame) nextFrame.src = `${BASE}/slides/${nextSlide.slug}/`;
     if (nextTitle) nextTitle.textContent = `Next: ${nextSlide.title}`;
   } else {
     if (nextFrame) nextFrame.src = 'about:blank';

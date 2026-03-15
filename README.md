@@ -6,9 +6,7 @@ A talk by [Wladi Mitzel](https://www.linkedin.com/in/wladislaw-mitzel/), Solutio
 
 Presented at the Munich Pulumi User Group, March 19, 2026 - BMW Research Center.
 
-https://github.com/user-attachments/assets/slide-01-preview
-
-https://github.com/wlami/talk-2026-03-19-munich-pug/raw/publish/public/videos/transitions/slide-01.mp4
+**[View the presentation live](https://wlami.github.io/talk-2026-03-19-munich-pug/slides/01/)**
 
 ## What's inside
 

@@ -1,3 +1,10 @@
 ---
-return Astro.redirect('/slides/01/');
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="refresh" content={`0;url=${base}/slides/01/`} />
+  </head>
+</html>
